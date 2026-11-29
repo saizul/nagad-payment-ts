@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement or a new API
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or behaviour
+  - type: textarea
+    id: docs
+    attributes:
+      label: Nagad documentation
+      description: If this touches the Nagad API, where is the behaviour described? Do not attach confidential documents.

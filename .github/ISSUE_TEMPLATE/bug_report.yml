@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste merchant private keys, Nagad keys, full wallet numbers or unredacted `sensitiveData`.
+        For security problems use a private advisory instead (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version and OS
+      placeholder: Node 22.12 on Ubuntu 24.04
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Nagad environment
+      options: [sandbox, live, not relevant]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the error `code`, `operation` and `apiMessage` if you got a NagadError.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      render: ts

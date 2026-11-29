@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/saizul/nagad-payment-ts/security/advisories/new
+    about: Report security problems privately.
+  - name: Nagad account, keys or whitelisting
+    url: https://nagad.com.bd/
+    about: Merchant onboarding, sandbox access and IP whitelisting are handled by Nagad, not this project.

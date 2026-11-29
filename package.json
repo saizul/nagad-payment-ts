@@ -1,0 +1,43 @@
+{
+  "name": "nagad-payment-ts",
+  "version": "0.1.0",
+  "description": "Typed, zero-dependency TypeScript SDK for the Nagad (Bangladesh) online payment gateway: checkout initialize/complete with RSA encryption and signing, callback verification, payment verify, typed errors and safe retries.",
+  "keywords": ["nagad", "bangladesh", "payment-gateway", "mobile-financial-service", "checkout", "rsa", "ecommerce", "typescript", "sdk", "bdt"],
+  "author": "Saizul Amin (https://github.com/saizul)",
+  "license": "MIT",
+  "homepage": "https://github.com/saizul/nagad-payment-ts#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/saizul/nagad-payment-ts.git" },
+  "bugs": { "url": "https://github.com/saizul/nagad-payment-ts/issues" },
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist/esm", "dist/cjs", "README.md", "CHANGELOG.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:dist": "node scripts/smoke-dist.cjs && node scripts/smoke-dist.mjs",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:dist"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
+  }
+}
