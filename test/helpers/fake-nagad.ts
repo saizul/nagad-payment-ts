@@ -1,10 +1,5 @@
-import {
-  constants,
-  createSign,
-  createVerify,
-  privateDecrypt,
-  publicEncrypt,
-} from 'node:crypto';
+import { constants, createSign, createVerify, publicEncrypt } from 'node:crypto';
+import { decryptFromNagad } from '../../src/crypto.js';
 import type { FetchLike } from '../../src/http.js';
 import { testKeys } from './keys.js';
 
@@ -65,10 +60,9 @@ export function sealedResponse(payload: Record<string, unknown>, opts: { badSign
 
 function openRequest(encrypted: unknown, signature: unknown): { data?: Record<string, unknown>; valid?: boolean } {
   if (typeof encrypted !== 'string') return {};
-  const plain = privateDecrypt(
-    { key: testKeys().nagad.privateKey, padding: constants.RSA_PKCS1_PADDING },
-    Buffer.from(encrypted, 'base64'),
-  ).toString('utf8');
+  // Uses the SDK's decryption, which falls back to the BigInt implementation on
+  // Node builds that refuse RSA_PKCS1_PADDING in privateDecrypt (Node 20).
+  const plain = decryptFromNagad(encrypted, testKeys().nagad.privateKey);
   const v = createVerify('RSA-SHA256');
   v.update(plain);
   const valid = typeof signature === 'string' && v.verify(testKeys().merchant.publicKey, Buffer.from(signature, 'base64'));

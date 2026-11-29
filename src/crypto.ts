@@ -187,8 +187,7 @@ function decryptBlock(block: Buffer, key: KeyObject, options: DecryptOptions): B
       nativePkcs1Available = true;
       return out;
     } catch (error) {
-      const code = (error as { code?: string }).code;
-      if (code !== 'ERR_INVALID_ARG_VALUE') {
+      if (!isPkcs1Refusal(error)) {
         throw new NagadCryptoError(
           'RSA decryption failed; check that merchantPrivateKey matches the public key uploaded to Nagad',
           { cause: error },
@@ -198,6 +197,19 @@ function decryptBlock(block: Buffer, key: KeyObject, options: DecryptOptions): B
     }
   }
   return pkcs1DecryptFallback(block, key);
+}
+
+/**
+ * True for the error Node throws when PKCS#1 v1.5 private decryption is
+ * disabled (CVE-2023-46809 fix, e.g. Node 18.19+/20.11+ without OpenSSL
+ * implicit rejection): `ERR_INVALID_ARG_VALUE`, "RSA_PKCS1_PADDING is no
+ * longer supported for private decryption".
+ */
+export function isPkcs1Refusal(error: unknown): boolean {
+  const e = error as { code?: unknown; message?: unknown } | null;
+  if (!e || typeof e !== 'object') return false;
+  const message = typeof e.message === 'string' ? e.message : '';
+  return e.code === 'ERR_INVALID_ARG_VALUE' || /RSA_PKCS1_PADDING is no longer supported/i.test(message);
 }
 
 function bigFromB64url(value: string | undefined): bigint {
